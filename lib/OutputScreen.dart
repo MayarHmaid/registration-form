@@ -22,35 +22,38 @@ class OutputScreen extends StatelessWidget {
     this.selectedDate,
   });
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Form Output'),
+ @override
+Widget build(BuildContext context) {
+  // استقبل البيانات هون
+  final args = ModalRoute.of(context)!.settings.arguments 
+               as Map<String, dynamic>;
+
+  return Scaffold(
+    appBar: AppBar(
+      title: const Text('Form Output'),
+    ),
+    body: Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text('Username: ${args['username']}'),
+          Text('Password: ${args['password']}'),
+          Text('Email: ${args['email']}'),
+          Text('Remember Me: ${args['rememberMe']}'),
+          Text('Gender: ${args['gender']}'),
+          Text('Country: ${args['country']}'),
+          Text('Age: ${(args['age'] as double).round()}'),
+          Text('Selected Date: ${args['selectedDate'] != null 
+            ? (args['selectedDate'] as DateTime).toLocal().toString().split(' ')[0] 
+            : 'Not selected'}'),
+          const SizedBox(height: 20.0),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Go Back'),
+          ),
+        ],
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text('Username: $username'),
-            Text('Password: $password'),
-            Text('Email: $email'),
-            Text('Remember Me: $rememberMe'),
-            Text('Gender: $gender'),
-            Text('Country: $country'),
-            Text('Age: ${age?.round()}'),
-            Text('Selected Date: ${selectedDate?.toLocal().toString().split(' ')[0] ?? 'Not selected'}'),
-            const SizedBox(height: 20.0),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pop(context); // Go back to the form screen
-              },
-              child: const Text('Go Back'),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
+    ),
+  );
+}}
